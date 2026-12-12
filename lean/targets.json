@@ -24,6 +24,30 @@
           "value": "给出二幂阶下固定循环标号为锐标号的充要结构判据，并刻画谱边加性能量等式成立的全部情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two has the complete graph under the edge hypothesis. From order four onward the half order is even and reduces modulo two. The self-opposite frequencies are zero and half the half order.",
+        "correspondence": {
+          "conclusion": "The target gives a structural test equivalent both to sharpness and to the spectral edge-energy equality, with both directions for each fixed labeling.",
+          "correspondence": "The Lean exponent is the manuscript exponent minus one. Comap implements labeled adjacency. The first structural branch is complete adjacency and the second checks a single quadruple of parity step sets against all half-order frequencies.",
+          "definitions": "The source fixes a cyclic bijection and defines adjacency and additive energy on the corresponding directed edge set. The two-dimensional transform, Fourier ratio and energy define sharpness for that label.",
+          "hypotheses": "The order is a positive power of two with exponent at least one. The graph is simple and has a positive number of undirected edges. The target quantifies over every cyclic bijection.",
+          "reviewer": "site-review-mVyWnXpp9t8v5pa4-1ENvnFSoq7CBbf1G55hOis1VuI",
+          "scope": "This is the independently asked power-of-two branch of Question Twelve dot One. The question about orders with several distinct prime divisors has its own scope.",
+          "source_statement": "In Question Twelve dot One the six authors ask for a structural classification of sharp graphs. They explicitly ask for the classification at powers of two and at orders with several distinct prime divisors."
+        },
+        "dependencies": "Definitions Three dot One through Three dot Three, Definition Three dot Twelve and Theorem Three dot Fifteen fix the mathematical interpretation. Section Four supplies the Fourier normal form, and the fixed Trureturing declaration supplies the parity classification.",
+        "domains": "Cyclic vertex labels are residues modulo the full order. Step sets and their frequencies lie in the half-order group. Directed edges lie in the product of two full-order groups.",
+        "evidence": {
+          "audit_sha256": "53d0f5d5a25ee8db4c3f0bffe3d7e8847902592a3f6aa792ed74d0d963c30c2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88e89113133568503be4217ffaccf501fb108664b68f575e974dc5e93977f04d"
+        },
+        "nonvacuity": "The complete graph has an edge at every permitted order. At larger orders it uses all nonzero within-parity differences, all cross-parity differences and the empty cross-parity sum set.",
+        "preparer": "site-publication-f3ec063715bae2ed1c2a92439619b1039bf8daef",
+        "reviewer": "site-review-mVyWnXpp9t8v5pa4-1ENvnFSoq7CBbf1G55hOis1VuI",
+        "source_sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c",
+        "target_digest": "12c002aabfc3dc879c89effa54d090fecda5b889075960a2d8dbe8cb27b3e631"
+      },
       "source": {
         "authors": [
           "Vishal Gupta",
@@ -39,7 +63,7 @@
         "revision": "f3ec063715bae2ed1c2a92439619b1039bf8daef",
         "sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12c002aabfc3dc879c89effa54d090fecda5b889075960a2d8dbe8cb27b3e631"
     }
   }

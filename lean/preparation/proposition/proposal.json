@@ -1,0 +1,134 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N=2^r$ with $r\\ge 1$. Let $G$ be a simple graph with $N$ vertices and $s>0$ undirected edges. Fix an arbitrary bijection $\\pi\\colon\\mathbb Z_N\\to V(G)$, where $\\mathbb Z_N=\\mathbb Z/N\\mathbb Z$. Write $A_{uv}=1$ if $\\pi(u)$ is adjacent to $\\pi(v)$ and $A_{uv}=0$ otherwise.",
+      "id": "domain-and-adjacency",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) (r : ℕ) (G : SimpleGraph V) (label : ZMod (2 ^ (r + 1)) ≃ V),\n    (∃ x y, G.Adj x y) →\n    let H := G.comap label\n    let criterion := guptaPowerOfTwoCriterion r (H.adjMatrix ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the normalized two-dimensional Fourier transform of the labeled adjacency, write\n$$\nB_{mn}=\\frac{1}{N}\\sum_{u,v\\in\\mathbb Z_N}A_{uv}\\exp\\!\\left(-\\frac{2\\pi i(mu+nv)}{N}\\right).\n$$",
+      "id": "normalized-transform",
+      "lean_fragment": "noncomputable def guptaTwoPowerFourier (N : ℕ) [NeZero N] : Matrix (ZMod N) (ZMod N) ℂ :=\n  fun i j => ZMod.stdAddChar (-(i * j)) / Real.sqrt N\n\nnoncomputable def guptaTwoPowerEdgeFourier {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Matrix (ZMod N) (ZMod N) ℂ :=\n  guptaTwoPowerFourier N * H.adjMatrix ℂ * guptaTwoPowerFourier N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fourier ratio and graph energy are\n$$\n\\operatorname{FR}(G,\\pi)=\n\\frac{\\displaystyle\\sum_{m,n\\in\\mathbb Z_N}|B_{mn}|}\n{\\displaystyle\\sqrt{\\sum_{m,n\\in\\mathbb Z_N}|B_{mn}|^2}},\n\\qquad\n\\mathcal E(G)=\\sum_{j=1}^{N}|\\lambda_j(A)|,\n$$\nwith the adjacency eigenvalues counted with multiplicity. The fixed labeling $\\pi$ is sharp if $\\operatorname{FR}(G,\\pi)=\\mathcal E(G)/\\sqrt{2s}$. A graph admits a sharp cyclic labeling exactly when some bijection satisfies the fixed-label criterion.",
+      "id": "fourier-ratio-sharpness",
+      "lean_fragment": "def guptaTwoPowerSharp {N : ℕ} [NeZero N] (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Prop :=\n  0 < H.edgeFinset.card ∧\n    (∑ i, ∑ j, ‖guptaTwoPowerEdgeFourier H i j‖) /\n        Real.sqrt (∑ i, ∑ j, ‖guptaTwoPowerEdgeFourier H i j‖ ^ 2) =\n      (∑ i, |(H.isHermitian_adjMatrix ℂ).eigenvalues i|) /\n        Real.sqrt (2 * H.edgeFinset.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_\\pi=\\{(u,v)\\in\\mathbb Z_N^2:A_{uv}=1\\}$, containing both orientations of each edge. The edge energy $E_{\\mathrm{edge}}(G,\\pi)$ is the number of ordered quadruples $(d_1,d_2,d_3,d_4)\\in D_\\pi^4$ such that $d_1+d_2=d_3+d_4$ in $\\mathbb Z_N^2$.",
+      "id": "directed-edge-energy",
+      "lean_fragment": "def guptaTwoPowerDirectedEdges {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Finset (ZMod N × ZMod N) :=\n  Finset.univ.filter fun p => H.Adj p.1 p.2\n\ndef guptaTwoPowerEdgeEnergy {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : ℕ :=\n  (guptaTwoPowerDirectedEdges H).addEnergy (guptaTwoPowerDirectedEdges H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the sharp cyclic labelings of simple graphs of power-of-two order by a structural criterion on the labeled adjacency matrix. For each graph and each fixed labeling from the assumptions, show that the criterion below is equivalent both to sharpness and to the spectral edge-energy equality\n$$\nE_{\\mathrm{edge}}(G,\\pi)=N^2\\operatorname{tr}(A^4).\n$$",
+      "id": "two-equivalences",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) (r : ℕ) (G : SimpleGraph V) (label : ZMod (2 ^ (r + 1)) ≃ V),\n    (∃ x y, G.Adj x y) →\n    let H := G.comap label\n    let criterion := guptaPowerOfTwoCriterion r (H.adjMatrix ℚ)\n    (guptaTwoPowerSharp H ↔ criterion) ∧\n    (guptaTwoPowerEdgeEnergy H = (2 ^ (r + 1)) ^ 2 * ((H.adjMatrix ℕ) ^ 4).trace ↔ criterion)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N=2$, the criterion is that the labeled graph is $K_2$.",
+      "id": "order-two",
+      "lean_fragment": "def guptaPowerOfTwoCriterion : (r : ℕ) →\n    Matrix (ZMod (2 ^ (r + 1))) (ZMod (2 ^ (r + 1))) ℚ → Prop\n  | 0, A => ∀ i j, A i j = if i = j then 0 else 1\n  | r + 1, A =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\ge 4$, put $M=N/2$ and use $e(u)=2u$ and $o(u)=2u+1$ for $u\\in\\mathbb Z_M$. These are even and odd labels in $\\mathbb Z_N$. The criterion requires four step sets $U,V,X,Y\\subseteq\\mathbb Z_M$. The sets $U$ and $V$ are closed under negation and omit zero. Every member of $X$ has parity different from every member of $Y$, with parity taken modulo two. Writing $1_S$ for the indicator of a set $S$, the four adjacency blocks must satisfy\n$$\n\\begin{aligned}\nA_{e(u),e(v)}&=1_U(u-v),&\nA_{o(u),o(v)}&=1_V(u-v),\\\\\nA_{e(u),o(v)}&=1_X(u-v)+1_Y(u+v),&\nA_{o(u),e(v)}&=1_X(v-u)+1_Y(v+u)\n\\end{aligned}\n$$\nfor all $u,v\\in\\mathbb Z_M$.",
+      "id": "parity-step-sets",
+      "lean_fragment": "def guptaPowerOfTwoCriterion : (r : ℕ) →\n    Matrix (ZMod (2 ^ (r + 1))) (ZMod (2 ^ (r + 1))) ℚ → Prop\n  | 0, A => ∀ i j, A i j = if i = j then 0 else 1\n  | r + 1, A =>\n    let e := guptaTwoPowerEvenVertex (r + 1)\n    ∃ U V X Y : Finset (ZMod (2 ^ (r + 1))),\n      0 ∉ U ∧ 0 ∉ V ∧\n      (∀ t, -t ∈ U ↔ t ∈ U) ∧ (∀ t, -t ∈ V ↔ t ∈ V) ∧\n      (∀ x ∈ X, ∀ y ∈ Y, guptaTwoPowerIndexParity r x ≠ guptaTwoPowerIndexParity r y) ∧\n      (∀ u v, A (e u) (e v) = guptaTwoPowerStepIndicator U (u - v)) ∧\n      (∀ u v, A (e u + 1) (e v + 1) = guptaTwoPowerStepIndicator V (u - v)) ∧\n      (∀ u v, A (e u) (e v + 1) =\n        guptaTwoPowerStepIndicator X (u - v) + guptaTwoPowerStepIndicator Y (u + v)) ∧\n      (∀ u v, A (e u + 1) (e v) =\n        guptaTwoPowerStepIndicator X (v - u) + guptaTwoPowerStepIndicator Y (v + u)) ∧\n      guptaTwoPowerScalarTests r U V X Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\chi_m(t)=\\exp(2\\pi i t/m)$ for $t\\in\\mathbb Z_m$ and any integer representative of $t$. At each $k\\in\\mathbb Z_M$ let\n$$\n\\widehat S(k)=\\sum_{t\\in S}\\chi_M(-kt),\n\\qquad\n(a,b,x,y)=(\\widehat U(k),\\widehat V(k),\\widehat X(k),\\widehat Y(k)).\n$$",
+      "id": "step-transforms",
+      "lean_fragment": "def guptaTwoPowerStepIndicator {ι : Type*} [DecidableEq ι] (S : Finset ι) (t : ι) : ℚ :=\n  if t ∈ S then 1 else 0\n\nnoncomputable def guptaTwoPowerStepTransform {r : ℕ} (S : Finset (ZMod (2 ^ (r + 1))))\n    (k : ZMod (2 ^ (r + 1))) : ℂ :=\n  ∑ t : ZMod (2 ^ (r + 1)), (guptaTwoPowerStepIndicator S t : ℂ) * ZMod.stdAddChar (-(k * t))\n\nnoncomputable def guptaTwoPowerWithinStep {r : ℕ} (X Y : Finset (ZMod (2 ^ (r + 1))))\n    (k : ZMod (2 ^ (r + 1))) : ℂ :=\n  guptaTwoPowerStepTransform (r := r) X k +\n    if k = -k then guptaTwoPowerStepTransform (r := r) Y k else 0\n\ndef guptaTwoPowerScalarTests (r : ℕ) (U V X Y : Finset (ZMod (2 ^ (r + 1)))) : Prop :=\n  ∀ k : ZMod (2 ^ (r + 1)),\n    let a := guptaTwoPowerStepTransform (r := r) U k\n    let b := guptaTwoPowerStepTransform (r := r) V k\n    let x := guptaTwoPowerStepTransform (r := r) X k\n    let y := guptaTwoPowerStepTransform (r := r) Y k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k\\ne-k$ and $y\\ne 0$, require $a=b=x=0$. In every other case, take $\\widetilde k$ to be the representative of $k$ in $\\{0,\\ldots,M-1\\}$, considered as a label in $\\mathbb Z_N$, and set\n$$\nz=\\chi_N(\\widetilde k)\n\\begin{cases}\nx+y,& k=-k,\\\\\nx,& k\\ne-k.\n\\end{cases}\n$$\nRequire either $a=b$ and $\\operatorname{Im}z=0$, or $a+b=0$ and $\\operatorname{Re}z=0$. The same four sets must pass the test for every $k$.",
+      "id": "frequency-tests",
+      "lean_fragment": "noncomputable def guptaTwoPowerWithinStep {r : ℕ} (X Y : Finset (ZMod (2 ^ (r + 1))))\n    (k : ZMod (2 ^ (r + 1))) : ℂ :=\n  guptaTwoPowerStepTransform (r := r) X k +\n    if k = -k then guptaTwoPowerStepTransform (r := r) Y k else 0\n\ndef guptaTwoPowerScalarTests (r : ℕ) (U V X Y : Finset (ZMod (2 ^ (r + 1)))) : Prop :=\n  ∀ k : ZMod (2 ^ (r + 1)),\n    let a := guptaTwoPowerStepTransform (r := r) U k\n    let b := guptaTwoPowerStepTransform (r := r) V k\n    let x := guptaTwoPowerStepTransform (r := r) X k\n    let y := guptaTwoPowerStepTransform (r := r) Y k\n    if k ≠ -k ∧ y ≠ 0 then a = 0 ∧ b = 0 ∧ x = 0\n    else\n      let p : ZMod (2 ^ (r + 2)) := k.val\n      let z : ℂ := ZMod.stdAddChar p * guptaTwoPowerWithinStep (r := r) X Y k\n      (a = b ∧ z.im = 0) ∨ (a + b = 0 ∧ z.re = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the adjacency eigenvalues counted with multiplicity. The fixed labeling $\\pi$ is sharp if $\\operatorname{FR}(G,\\pi)=\\mathcal E(G)/\\sqrt{2s}$. A graph admits a sharp cyclic labeling exactly when some bijection satisfies the fixed-label criterion.",
+      "id": "existence-of-a-labeling",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) (r : ℕ) (G : SimpleGraph V) (label : ZMod (2 ^ (r + 1)) ≃ V),\n    (∃ x y, G.Adj x y) →\n    let H := G.comap label\n    let criterion := guptaPowerOfTwoCriterion r (H.adjMatrix ℚ)\n    (guptaTwoPowerSharp H ↔ criterion) ∧\n    (guptaTwoPowerEdgeEnergy H = (2 ^ (r + 1)) ^ 2 * ((H.adjMatrix ℕ) ^ 4).trace ↔ criterion)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3ec063715bae2ed1c2a92439619b1039bf8daef",
+  "reading": {
+    "en": {
+      "contribution": "For each fixed cyclic labeling of a simple graph of power-of-two order with an edge, one criterion characterizes both sharpness and equality in the spectral bound for directed-edge additive energy. It uses the complete graph at order two and parity step sets with a Fourier test at every half-order frequency at larger orders.",
+      "credit": "Vishal Gupta, Sam Ferguson, Alex Iosevich, Joshua Iosevich, Haoyuan Tian and Ben Song posed Question Twelve dot One and proved the spectral equality characterization of sharpness. Trureturing supplied the parity step-set classification for the power-of-two branch.",
+      "motivation": "The cyclic order of vertices changes the Fourier coefficients of the adjacency matrix while preserving its spectrum. The paper asks for a structural description of the labelings that attain the graph-energy lower bound.",
+      "statement": "Classify the sharp cyclic labelings of simple graphs of power-of-two order by a structural criterion on the labeled adjacency matrix. For each graph and each fixed labeling from the assumptions, show that the criterion below is equivalent both to sharpness and to the spectral edge-energy equality\n$$\nE_{\\mathrm{edge}}(G,\\pi)=N^2\\operatorname{tr}(A^4).\n$$\n\nFor $N=2$, the criterion is that the labeled graph is $K_2$.\n\nFor $N\\ge 4$, put $M=N/2$ and use $e(u)=2u$ and $o(u)=2u+1$ for $u\\in\\mathbb Z_M$. These are even and odd labels in $\\mathbb Z_N$. The criterion requires four step sets $U,V,X,Y\\subseteq\\mathbb Z_M$. The sets $U$ and $V$ are closed under negation and omit zero. Every member of $X$ has parity different from every member of $Y$, with parity taken modulo two. Writing $1_S$ for the indicator of a set $S$, the four adjacency blocks must satisfy\n$$\n\\begin{aligned}\nA_{e(u),e(v)}&=1_U(u-v),&\nA_{o(u),o(v)}&=1_V(u-v),\\\\\nA_{e(u),o(v)}&=1_X(u-v)+1_Y(u+v),&\nA_{o(u),e(v)}&=1_X(v-u)+1_Y(v+u)\n\\end{aligned}\n$$\nfor all $u,v\\in\\mathbb Z_M$.\n\nDefine $\\chi_m(t)=\\exp(2\\pi i t/m)$ for $t\\in\\mathbb Z_m$ and any integer representative of $t$. At each $k\\in\\mathbb Z_M$ let\n$$\n\\widehat S(k)=\\sum_{t\\in S}\\chi_M(-kt),\n\\qquad\n(a,b,x,y)=(\\widehat U(k),\\widehat V(k),\\widehat X(k),\\widehat Y(k)).\n$$\nIf $k\\ne-k$ and $y\\ne 0$, require $a=b=x=0$. In every other case, take $\\widetilde k$ to be the representative of $k$ in $\\{0,\\ldots,M-1\\}$, considered as a label in $\\mathbb Z_N$, and set\n$$\nz=\\chi_N(\\widetilde k)\n\\begin{cases}\nx+y,& k=-k,\\\\\nx,& k\\ne-k.\n\\end{cases}\n$$\nRequire either $a=b$ and $\\operatorname{Im}z=0$, or $a+b=0$ and $\\operatorname{Re}z=0$. The same four sets must pass the test for every $k$.",
+      "title": "Classification of sharp cyclic labelings of graphs of power-of-two order"
+    },
+    "zh": {
+      "contribution": "对于每个有边的二幂阶简单图及其任意固定循环标号，同一个判据分别刻画锐性和有向边加性能量达到谱上界。二阶情形为完全图，更高阶使用一组奇偶步长集并检验每个半阶频率。",
+      "credit": "Vishal Gupta、Sam Ferguson、Alex Iosevich、Joshua Iosevich、Haoyuan Tian 和 Ben Song 在问题十二点一中提出分类问题，并证明锐性等价于达到谱边加性能量界。Trureturing 给出了二幂阶子问的奇偶步长集分类。",
+      "motivation": "改变图的循环标号会改变邻接矩阵的傅里叶系数，图的邻接谱保持不变。原论文询问达到图能量下界的锐标号能否用图的结构刻画。",
+      "statement": "用标号邻接矩阵的结构判据分类二幂阶简单图的锐循环标号。对假设中的每个图和每个固定标号，证明下述判据分别等价于标号的锐性和谱边能量等式\n$$\nE_{\\mathrm{edge}}(G,\\pi)=N^2\\operatorname{tr}(A^4).\n$$\n\n当 $N=2$ 时，判据是标号后的图为 $K_2$。\n\n当 $N\\ge 4$ 时，令 $M=N/2$。对 $u\\in\\mathbb Z_M$，记 $e(u)=2u$、$o(u)=2u+1$，分别给出 $\\mathbb Z_N$ 中的偶标号和奇标号。判据要求存在四个步长集 $U,V,X,Y\\subseteq\\mathbb Z_M$。$U$ 和 $V$ 对取负封闭，且都不含零。$X$ 的任一元素与 $Y$ 的任一元素模二的奇偶性不同。记 $1_S$ 为集合 $S$ 的示性函数。对任意 $u,v\\in\\mathbb Z_M$，四个邻接块须满足\n$$\n\\begin{aligned}\nA_{e(u),e(v)}&=1_U(u-v),&\nA_{o(u),o(v)}&=1_V(u-v),\\\\\nA_{e(u),o(v)}&=1_X(u-v)+1_Y(u+v),&\nA_{o(u),e(v)}&=1_X(v-u)+1_Y(v+u).\n\\end{aligned}\n$$\n\n对 $t\\in\\mathbb Z_m$，以 $t$ 的任一整数代表定义 $\\chi_m(t)=\\exp(2\\pi i t/m)$。对每个 $k\\in\\mathbb Z_M$，令\n$$\n\\widehat S(k)=\\sum_{t\\in S}\\chi_M(-kt),\n\\qquad\n(a,b,x,y)=(\\widehat U(k),\\widehat V(k),\\widehat X(k),\\widehat Y(k)).\n$$\n若 $k\\ne-k$ 且 $y\\ne 0$，须有 $a=b=x=0$。其余情形下，取 $k$ 在 $\\{0,\\ldots,M-1\\}$ 中的代表元 $\\widetilde k$，视为 $\\mathbb Z_N$ 中的标号，并令\n$$\nz=\\chi_N(\\widetilde k)\n\\begin{cases}\nx+y,& k=-k,\\\\\nx,& k\\ne-k.\n\\end{cases}\n$$\n此时须满足 $a=b$ 且 $\\operatorname{Im}z=0$，或 $a+b=0$ 且 $\\operatorname{Re}z=0$。所有 $k$ 均须由同一组四个步长集通过检验。",
+      "title": "二幂阶简单图的锐循环标号分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020952-E22A-SharpCyclicLabelingsAtPowersOfTwo",
+  "review_scope": {
+    "boundary_cases": "Order two has the complete graph under the edge hypothesis. From order four onward the half order is even and reduces modulo two. The self-opposite frequencies are zero and half the half order.",
+    "correspondence": {
+      "conclusion": "The target gives a structural test equivalent both to sharpness and to the spectral edge-energy equality, with both directions for each fixed labeling.",
+      "correspondence": "The Lean exponent is the manuscript exponent minus one. Comap implements labeled adjacency. The first structural branch is complete adjacency and the second checks a single quadruple of parity step sets against all half-order frequencies.",
+      "definitions": "The source fixes a cyclic bijection and defines adjacency and additive energy on the corresponding directed edge set. The two-dimensional transform, Fourier ratio and energy define sharpness for that label.",
+      "hypotheses": "The order is a positive power of two with exponent at least one. The graph is simple and has a positive number of undirected edges. The target quantifies over every cyclic bijection.",
+      "reviewer": "site-review-mVyWnXpp9t8v5pa4-1ENvnFSoq7CBbf1G55hOis1VuI",
+      "scope": "This is the independently asked power-of-two branch of Question Twelve dot One. The question about orders with several distinct prime divisors has its own scope.",
+      "source_statement": "In Question Twelve dot One the six authors ask for a structural classification of sharp graphs. They explicitly ask for the classification at powers of two and at orders with several distinct prime divisors."
+    },
+    "dependencies": "Definitions Three dot One through Three dot Three, Definition Three dot Twelve and Theorem Three dot Fifteen fix the mathematical interpretation. Section Four supplies the Fourier normal form, and the fixed Trureturing declaration supplies the parity classification.",
+    "domains": "Cyclic vertex labels are residues modulo the full order. Step sets and their frequencies lie in the half-order group. Directed edges lie in the product of two full-order groups.",
+    "nonvacuity": "The complete graph has an edge at every permitted order. At larger orders it uses all nonzero within-parity differences, all cross-parity differences and the empty cross-parity sum set.",
+    "preparer": "site-publication-f3ec063715bae2ed1c2a92439619b1039bf8daef",
+    "reviewer": "site-review-mVyWnXpp9t8v5pa4-1ENvnFSoq7CBbf1G55hOis1VuI",
+    "source_sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c",
+    "target_digest": "12c002aabfc3dc879c89effa54d090fecda5b889075960a2d8dbe8cb27b3e631"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vishal Gupta",
+      "Sam Ferguson",
+      "Alex Iosevich",
+      "Joshua Iosevich",
+      "Haoyuan Tian",
+      "Ben Song"
+    ],
+    "locator": "Additive energy and Fourier complexity of graphs. Question Twelve dot One, the subquestion on powers of two.",
+    "path": "README.md",
+    "prior_credit": "Vishal Gupta, Sam Ferguson, Alex Iosevich, Joshua Iosevich, Haoyuan Tian and Ben Song posed the question and proved the equivalence between sharpness and spectral edge-energy equality. Trureturing subsequently proved the parity step-set classification for every fixed cyclic labeling at powers of two.",
+    "revision": "f3ec063715bae2ed1c2a92439619b1039bf8daef",
+    "sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c"
+  },
+  "source_digest": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c",
+  "sources": {
+    "README.md": {
+      "sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\ndef guptaTwoPowerEvenVertex (r : ℕ) : ZMod (2 ^ r) →+ ZMod (2 ^ (r + 1)) :=\n  ZMod.lift (2 ^ r) ⟨(AddMonoidHom.mulLeft 2).comp (Int.castAddHom _), by\n    change 2 * ((↑(2 ^ r : ℕ) : ℤ) : ZMod (2 ^ (r + 1))) = 0\n    have hz : ((2 ^ r * 2 : ℕ) : ZMod (2 ^ (r + 1))) = 0 := by\n      simpa only [← pow_succ] using ZMod.natCast_self (2 ^ (r + 1))\n    simpa only [Int.cast_natCast, Nat.cast_mul, Nat.cast_two, mul_comm] using hz⟩\n\ndef guptaTwoPowerIndexParity (r : ℕ) : ZMod (2 ^ (r + 1)) →+* ZMod 2 :=\n  ZMod.castHom (by rw [pow_succ]; exact dvd_mul_left _ _) _\n\ndef guptaTwoPowerStepIndicator {ι : Type*} [DecidableEq ι] (S : Finset ι) (t : ι) : ℚ :=\n  if t ∈ S then 1 else 0\n\nnoncomputable def guptaTwoPowerStepTransform {r : ℕ} (S : Finset (ZMod (2 ^ (r + 1))))\n    (k : ZMod (2 ^ (r + 1))) : ℂ :=\n  ∑ t : ZMod (2 ^ (r + 1)), (guptaTwoPowerStepIndicator S t : ℂ) * ZMod.stdAddChar (-(k * t))\n\nnoncomputable def guptaTwoPowerWithinStep {r : ℕ} (X Y : Finset (ZMod (2 ^ (r + 1))))\n    (k : ZMod (2 ^ (r + 1))) : ℂ :=\n  guptaTwoPowerStepTransform (r := r) X k +\n    if k = -k then guptaTwoPowerStepTransform (r := r) Y k else 0\n\ndef guptaTwoPowerScalarTests (r : ℕ) (U V X Y : Finset (ZMod (2 ^ (r + 1)))) : Prop :=\n  ∀ k : ZMod (2 ^ (r + 1)),\n    let a := guptaTwoPowerStepTransform (r := r) U k\n    let b := guptaTwoPowerStepTransform (r := r) V k\n    let x := guptaTwoPowerStepTransform (r := r) X k\n    let y := guptaTwoPowerStepTransform (r := r) Y k\n    if k ≠ -k ∧ y ≠ 0 then a = 0 ∧ b = 0 ∧ x = 0\n    else\n      let p : ZMod (2 ^ (r + 2)) := k.val\n      let z : ℂ := ZMod.stdAddChar p * guptaTwoPowerWithinStep (r := r) X Y k\n      (a = b ∧ z.im = 0) ∨ (a + b = 0 ∧ z.re = 0)\n\ndef guptaPowerOfTwoCriterion : (r : ℕ) →\n    Matrix (ZMod (2 ^ (r + 1))) (ZMod (2 ^ (r + 1))) ℚ → Prop\n  | 0, A => ∀ i j, A i j = if i = j then 0 else 1\n  | r + 1, A =>\n    let e := guptaTwoPowerEvenVertex (r + 1)\n    ∃ U V X Y : Finset (ZMod (2 ^ (r + 1))),\n      0 ∉ U ∧ 0 ∉ V ∧\n      (∀ t, -t ∈ U ↔ t ∈ U) ∧ (∀ t, -t ∈ V ↔ t ∈ V) ∧\n      (∀ x ∈ X, ∀ y ∈ Y, guptaTwoPowerIndexParity r x ≠ guptaTwoPowerIndexParity r y) ∧\n      (∀ u v, A (e u) (e v) = guptaTwoPowerStepIndicator U (u - v)) ∧\n      (∀ u v, A (e u + 1) (e v + 1) = guptaTwoPowerStepIndicator V (u - v)) ∧\n      (∀ u v, A (e u) (e v + 1) =\n        guptaTwoPowerStepIndicator X (u - v) + guptaTwoPowerStepIndicator Y (u + v)) ∧\n      (∀ u v, A (e u + 1) (e v) =\n        guptaTwoPowerStepIndicator X (v - u) + guptaTwoPowerStepIndicator Y (v + u)) ∧\n      guptaTwoPowerScalarTests r U V X Y\n\nnoncomputable def guptaTwoPowerFourier (N : ℕ) [NeZero N] : Matrix (ZMod N) (ZMod N) ℂ :=\n  fun i j => ZMod.stdAddChar (-(i * j)) / Real.sqrt N\n\nnoncomputable def guptaTwoPowerEdgeFourier {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Matrix (ZMod N) (ZMod N) ℂ :=\n  guptaTwoPowerFourier N * H.adjMatrix ℂ * guptaTwoPowerFourier N\n\ndef guptaTwoPowerSharp {N : ℕ} [NeZero N] (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Prop :=\n  0 < H.edgeFinset.card ∧\n    (∑ i, ∑ j, ‖guptaTwoPowerEdgeFourier H i j‖) /\n        Real.sqrt (∑ i, ∑ j, ‖guptaTwoPowerEdgeFourier H i j‖ ^ 2) =\n      (∑ i, |(H.isHermitian_adjMatrix ℂ).eigenvalues i|) /\n        Real.sqrt (2 * H.edgeFinset.card)\n\ndef guptaTwoPowerDirectedEdges {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : Finset (ZMod N × ZMod N) :=\n  Finset.univ.filter fun p => H.Adj p.1 p.2\n\ndef guptaTwoPowerEdgeEnergy {N : ℕ} [NeZero N]\n    (H : SimpleGraph (ZMod N)) [DecidableRel H.Adj] : ℕ :=\n  (guptaTwoPowerDirectedEdges H).addEnergy (guptaTwoPowerDirectedEdges H)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) (r : ℕ) (G : SimpleGraph V) (label : ZMod (2 ^ (r + 1)) ≃ V),\n    (∃ x y, G.Adj x y) →\n    let H := G.comap label\n    let criterion := guptaPowerOfTwoCriterion r (H.adjMatrix ℚ)\n    (guptaTwoPowerSharp H ↔ criterion) ∧\n    (guptaTwoPowerEdgeEnergy H = (2 ^ (r + 1)) ^ 2 * ((H.adjMatrix ℕ) ^ 4).trace ↔ criterion)\n",
+    "state": "preparing",
+    "target_digest": "12c002aabfc3dc879c89effa54d090fecda5b889075960a2d8dbe8cb27b3e631"
+  },
+  "target_id": "proposition"
+}

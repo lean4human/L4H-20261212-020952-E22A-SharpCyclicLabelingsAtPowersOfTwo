@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent starts at one in the manuscript and the Lean exponent is the parameter plus one.",
+      "clause": "domain-and-adjacency",
+      "conclusion": "The graph and label determine the adjacency, so the classification applies to this exact label.",
+      "definitions": "Comapping adjacency along the bijection gives the labeled zero-one adjacency matrix on the cyclic residue group.",
+      "dependencies": "The bijection transports finiteness from the cyclic group and supplies every labeled vertex precisely once.",
+      "hypotheses": "An existential adjacent pair is equivalent to having a positive undirected edge count in this finite simple graph.",
+      "nonvacuity": "A complete graph on two vertices supplies a graph and a labeling satisfying every domain restriction.",
+      "quantifiers": "The target ranges over each natural exponent parameter, vertex type, simple graph and individually fixed bijection.",
+      "scope_and_credit": "The labeling and directed adjacency conventions follow Definition Three dot One of the six-author source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the unitary formula still applies with the same normalization and the two cyclic frequencies.",
+      "clause": "normalized-transform",
+      "conclusion": "The symmetric two-dimensional transform has the negative of the sum of the two frequency products in its exponent.",
+      "definitions": "Each unitary Fourier factor has a negative exponential and a reciprocal square root of the group order.",
+      "dependencies": "Multiplication of the two Fourier factors uses the additive character law, and the middle factor is the labeled adjacency.",
+      "hypotheses": "The order is positive, so the square root is positive and the product of the two normalizing factors is the reciprocal of the order.",
+      "nonvacuity": "At frequency zero in both coordinates an edge gives a positive entry equal to twice the edge count divided by the order.",
+      "quantifiers": "The entry formula ranges over both output frequencies and sums over both cyclic input labels independently.",
+      "scope_and_credit": "The negative signs and normalization are from Equations Three dot One and Three dot Two in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity hypothesis excludes the zero graph and makes the formula applicable at order two.",
+      "clause": "fourier-ratio-sharpness",
+      "conclusion": "Sharpness is precisely equality of this ratio with graph energy divided by the square root of twice the undirected edge count.",
+      "definitions": "The Fourier ratio divides the sum of magnitudes by the square root of the sum of squared magnitudes. Graph energy sums absolute eigenvalues.",
+      "dependencies": "Hermitian adjacency provides the real eigenvalue list. The normalized transform uses the labeled matrix from the preceding definition.",
+      "hypotheses": "The graph has an edge, so its adjacency and Fourier transform have positive Frobenius norm and twice its edge count is positive.",
+      "nonvacuity": "For the two-vertex complete graph the adjacency eigenvalues are one and minus one and the ratio is defined.",
+      "quantifiers": "For each fixed labeling, the sums run over every matrix entry and every adjacency eigenvalue with multiplicity.",
+      "scope_and_credit": "The ratio and fixed-label equality follow Definitions Three dot Two and Three dot Twelve. Graph energy is defined in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two orientations remain distinct at order two, and their coordinate sums are computed modulo two.",
+      "clause": "directed-edge-energy",
+      "conclusion": "The Lean energy is the same natural number as the manuscript count, allowing repeated edges in the quadruple.",
+      "definitions": "Filtering all ordered pairs by adjacency includes both orientations. Additive energy counts pairs of ordered pairs with equal componentwise sum.",
+      "dependencies": "The count uses the Mathlib additive energy of a finite set with itself in the product additive group.",
+      "hypotheses": "A fixed labeling is used for all four directed edges. Simple graph adjacency excludes diagonal pairs.",
+      "nonvacuity": "A directed edge supplies a quadruple with all entries equal, so the count is positive for every graph in scope.",
+      "quantifiers": "Each coordinate of each of the four ordered edges ranges over the same cyclic label group.",
+      "scope_and_credit": "The directed edge set and its ordered energy follow Definitions Three dot One and Three dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both biconditionals apply at order two and at every larger power of two, through the two branches of the criterion.",
+      "clause": "two-equivalences",
+      "conclusion": "The target conjoins two biconditionals. Each identifies the same criterion, once with sharpness and once with attaining the spectral edge-energy bound.",
+      "definitions": "The fourth power is matrix multiplication before the trace. Natural adjacency entries are zero or one, so the trace agrees with the corresponding spectral trace.",
+      "dependencies": "Theorem Three dot Fifteen identifies sharpness with spectral equality. The parity classification is supplied by the fixed Trureturing theorem.",
+      "hypotheses": "Both equivalences use the same simple graph, fixed labeling, positive edge hypothesis and parity criterion.",
+      "nonvacuity": "The complete graph at order two is in scope and gives a sharp labeling with directed-edge energy equal to the bound.",
+      "quantifiers": "Each direction holds for every graph with an edge and every individually fixed cyclic bijection of the stipulated order.",
+      "scope_and_credit": "The spectral equivalence is credited to the paper. The structural test answers the independently stated power-of-two branch of Question Twelve dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero parameter corresponds to exponent one in the manuscript. Order one is excluded by the stated exponent domain.",
+      "clause": "order-two",
+      "conclusion": "The criterion identifies the labeled graph with the two-vertex complete adjacency matrix, for either cyclic bijection.",
+      "definitions": "The complete graph matrix has zero diagonal and ones at all off-diagonal entries, exactly the condition in the first branch.",
+      "dependencies": "The identification uses simple graph symmetry and absence of loops together with the bijection to the two residues.",
+      "hypotheses": "A simple graph on two vertices with an edge contains their unique possible undirected edge.",
+      "nonvacuity": "The two-vertex complete graph has the requisite edge and realizes this branch of the criterion.",
+      "quantifiers": "For the zero Lean exponent parameter the matrix condition ranges over every pair of the two cyclic labels.",
+      "scope_and_credit": "This is the base case of the downstream classification in the power-of-two branch of the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half order is even for all larger orders, including order four, which makes parity on its residue classes well defined.",
+      "clause": "parity-step-sets",
+      "conclusion": "The same-parity blocks use a difference. The even-odd block uses the stated difference and sum, and the odd-even block uses the transposed arguments.",
+      "definitions": "Even labels double the half-order index and odd labels add one. Set indicators give the rational zero-one contributions.",
+      "dependencies": "The doubling lift is well defined modulo the full order. Reduction modulo two is a ring homomorphism from the half-order residue ring.",
+      "hypotheses": "Both same-parity sets omit zero and are invariant under negation. Every cross-set pair has opposite parity modulo two.",
+      "nonvacuity": "For a complete graph the same-parity sets contain precisely the nonzero residues, the cross difference set is full and the cross sum set is empty.",
+      "quantifiers": "There exists one quadruple of finite step sets, and each adjacency identity holds for all pairs of half-order residues.",
+      "scope_and_credit": "The blocks give the concrete parity step-set criterion from the fixed Trureturing classification answering the paper question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero frequency a step transform gives the cardinality of its set, including zero for an empty set.",
+      "clause": "step-transforms",
+      "conclusion": "The variables a, b, x and y record the transforms of the same four sets in their stated order.",
+      "definitions": "The character has the positive exponential convention and the transform evaluates it at the negative frequency product. Indicators restrict the unnormalized sum to the prescribed set.",
+      "dependencies": "The standard additive character takes the positive exponential on integer representatives. Casting the rational indicator to a complex number leaves zero and one unchanged.",
+      "hypotheses": "Sets and frequencies lie in the same half-order group, so character evaluation is independent of the integer representative.",
+      "nonvacuity": "The allowed empty cross sum set has identically zero transform, while a full cross difference set has positive transform at zero.",
+      "quantifiers": "Each of the four step transforms is evaluated at every frequency of the half-order cyclic group.",
+      "scope_and_credit": "The step coefficients specialize the paper Fourier framework to the downstream parity classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The self-opposite frequencies are zero and half of the half order. At full order four these exhaust the half-order group.",
+      "clause": "frequency-tests",
+      "conclusion": "The first branch forces three coefficients to vanish. The other branch gives the stated disjunction, with zero imaginary part for equal coefficients and zero real part for opposite coefficients.",
+      "definitions": "The least nonnegative representative is cast from the half-order group into the full-order group for the phase. The within-frequency coefficient includes the cross sum transform precisely at self-opposite frequencies.",
+      "dependencies": "The standard character on the full order supplies the phase. The two branches of the within-step definition reproduce both displayed cases.",
+      "hypotheses": "The first branch requires a non-self-opposite frequency and a nonzero cross sum coefficient. Its complement includes all self-opposite frequencies and the remaining zero-coefficient cases.",
+      "nonvacuity": "For the complete graph the cross sum coefficients vanish, the same-parity transforms agree, and the phase-adjusted cross difference coefficient is real at zero and zero elsewhere.",
+      "quantifiers": "A single quadruple of step sets is required to pass at every half-order frequency. Within each frequency exactly the indicated branch applies.",
+      "scope_and_credit": "The scalar tests are part of the downstream classification and resolve only the power-of-two branch of the paper question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph-level consequence holds also at order two, where either bijection to the complete graph qualifies.",
+      "clause": "existence-of-a-labeling",
+      "conclusion": "One can take the same bijection as witness on either side of the fixed-label sharpness biconditional.",
+      "definitions": "A sharp cyclic labeling is a bijection whose normalized Fourier ratio attains the graph-energy lower bound.",
+      "dependencies": "This sentence is the existential consequence of the first biconditional in the target and uses the same witness in either direction.",
+      "hypotheses": "The graph is fixed with a positive edge count. Both existential statements range over all cyclic bijections to that graph.",
+      "nonvacuity": "The complete graph gives an explicit choice of labeling and step sets for the larger orders as well as a witness at order two.",
+      "quantifiers": "The theorem quantifies over each fixed bijection, so a graph-level existential can be applied to either side over the same label domain.",
+      "scope_and_credit": "The paper distinguishes sharp labelings from graphs admitting one. The proof supplies the structural equivalence at the fixed-label level.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88e89113133568503be4217ffaccf501fb108664b68f575e974dc5e93977f04d",
+  "repository": "lean4human/L4H-20261212-020952-E22A-SharpCyclicLabelingsAtPowersOfTwo",
+  "reviewer_operation": "site-review-mVyWnXpp9t8v5pa4-1ENvnFSoq7CBbf1G55hOis1VuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact Question Twelve dot One explicitly asks for the power-of-two classification. The frozen target covers all its permitted nonempty simple graphs and every fixed cyclic bijection, from order two through the step-set criterion at every higher order. It gives both directions for sharpness and spectral equality and thereby also characterizes existence of a sharp labeling. The separately asked multiple-prime-divisor branch has distinct order hypotheses. Theorem Three dot Fifteen in the original source gives the spectral equivalence and the fixed Trureturing declaration gives the power-of-two classification.",
+  "source_digest": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c",
+  "target_id": "proposition"
+}

@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020952-E22A-SharpCyclicLabelingsAtPowersOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the sharp cyclic labelings of simple graphs of power-of-two order by a structural criterion on the labeled adjacency matrix. For each graph and each fixed labeling from the assumptions, show that the criterion below is equivalent both to sharpness and to the spectral edge-energy equality\n$$\nE_{\\mathrm{edge}}(G,\\pi)=N^2\\operatorname{tr}(A^4).\n$$\n\nFor $N=2$, the criterion is that the labeled graph is $K_2$.\n\nFor $N\\ge 4$, put $M=N/2$ and use $e(u)=2u$ and $o(u)=2u+1$ for $u\\in\\mathbb Z_M$. These are even and odd labels in $\\mathbb Z_N$. The criterion requires four step sets $U,V,X,Y\\subseteq\\mathbb Z_M$. The sets $U$ and $V$ are closed under negation and omit zero. Every member of $X$ has parity different from every member of $Y$, with parity taken modulo two. Writing $1_S$ for the indicator of a set $S$, the four adjacency blocks must satisfy\n$$\n\\begin{aligned}\nA_{e(u),e(v)}&=1_U(u-v),&\nA_{o(u),o(v)}&=1_V(u-v),\\\\\nA_{e(u),o(v)}&=1_X(u-v)+1_Y(u+v),&\nA_{o(u),e(v)}&=1_X(v-u)+1_Y(v+u)\n\\end{aligned}\n$$\nfor all $u,v\\in\\mathbb Z_M$.\n\nDefine $\\chi_m(t)=\\exp(2\\pi i t/m)$ for $t\\in\\mathbb Z_m$ and any integer representative of $t$. At each $k\\in\\mathbb Z_M$ let\n$$\n\\widehat S(k)=\\sum_{t\\in S}\\chi_M(-kt),\n\\qquad\n(a,b,x,y)=(\\widehat U(k),\\widehat V(k),\\widehat X(k),\\widehat Y(k)).\n$$\nIf $k\\ne-k$ and $y\\ne 0$, require $a=b=x=0$. In every other case, take $\\widetilde k$ to be the representative of $k$ in $\\{0,\\ldots,M-1\\}$, considered as a label in $\\mathbb Z_N$, and set\n$$\nz=\\chi_N(\\widetilde k)\n\\begin{cases}\nx+y,& k=-k,\\\\\nx,& k\\ne-k.\n\\end{cases}\n$$\nRequire either $a=b$ and $\\operatorname{Im}z=0$, or $a+b=0$ and $\\operatorname{Re}z=0$. The same four sets must pass the test for every $k$.",
+          "title": "Classification of sharp cyclic labelings of graphs of power-of-two order",
+          "value": "Gives a structural criterion for exactly which fixed cyclic labelings are sharp at powers of two and identifies the same cases of spectral edge-energy equality."
+        },
+        "zh": {
+          "statement": "用标号邻接矩阵的结构判据分类二幂阶简单图的锐循环标号。对假设中的每个图和每个固定标号，证明下述判据分别等价于标号的锐性和谱边能量等式\n$$\nE_{\\mathrm{edge}}(G,\\pi)=N^2\\operatorname{tr}(A^4).\n$$\n\n当 $N=2$ 时，判据是标号后的图为 $K_2$。\n\n当 $N\\ge 4$ 时，令 $M=N/2$。对 $u\\in\\mathbb Z_M$，记 $e(u)=2u$、$o(u)=2u+1$，分别给出 $\\mathbb Z_N$ 中的偶标号和奇标号。判据要求存在四个步长集 $U,V,X,Y\\subseteq\\mathbb Z_M$。$U$ 和 $V$ 对取负封闭，且都不含零。$X$ 的任一元素与 $Y$ 的任一元素模二的奇偶性不同。记 $1_S$ 为集合 $S$ 的示性函数。对任意 $u,v\\in\\mathbb Z_M$，四个邻接块须满足\n$$\n\\begin{aligned}\nA_{e(u),e(v)}&=1_U(u-v),&\nA_{o(u),o(v)}&=1_V(u-v),\\\\\nA_{e(u),o(v)}&=1_X(u-v)+1_Y(u+v),&\nA_{o(u),e(v)}&=1_X(v-u)+1_Y(v+u).\n\\end{aligned}\n$$\n\n对 $t\\in\\mathbb Z_m$，以 $t$ 的任一整数代表定义 $\\chi_m(t)=\\exp(2\\pi i t/m)$。对每个 $k\\in\\mathbb Z_M$，令\n$$\n\\widehat S(k)=\\sum_{t\\in S}\\chi_M(-kt),\n\\qquad\n(a,b,x,y)=(\\widehat U(k),\\widehat V(k),\\widehat X(k),\\widehat Y(k)).\n$$\n若 $k\\ne-k$ 且 $y\\ne 0$，须有 $a=b=x=0$。其余情形下，取 $k$ 在 $\\{0,\\ldots,M-1\\}$ 中的代表元 $\\widetilde k$，视为 $\\mathbb Z_N$ 中的标号，并令\n$$\nz=\\chi_N(\\widetilde k)\n\\begin{cases}\nx+y,& k=-k,\\\\\nx,& k\\ne-k.\n\\end{cases}\n$$\n此时须满足 $a=b$ 且 $\\operatorname{Im}z=0$，或 $a+b=0$ 且 $\\operatorname{Re}z=0$。所有 $k$ 均须由同一组四个步长集通过检验。",
+          "title": "二幂阶简单图的锐循环标号分类",
+          "value": "给出二幂阶下固定循环标号为锐标号的充要结构判据，并刻画谱边加性能量等式成立的全部情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vishal Gupta",
+          "Sam Ferguson",
+          "Alex Iosevich",
+          "Joshua Iosevich",
+          "Haoyuan Tian",
+          "Ben Song"
+        ],
+        "locator": "Additive energy and Fourier complexity of graphs. Question Twelve dot One, the subquestion on powers of two.",
+        "path": "README.md",
+        "prior_credit": "Vishal Gupta, Sam Ferguson, Alex Iosevich, Joshua Iosevich, Haoyuan Tian and Ben Song posed the question and proved the equivalence between sharpness and spectral edge-energy equality. Trureturing subsequently proved the parity step-set classification for every fixed cyclic labeling at powers of two.",
+        "revision": "f3ec063715bae2ed1c2a92439619b1039bf8daef",
+        "sha256": "68281c58027cf23854d2f0c3fc76df1e0af01e66da0e4bfd4684f97a444a4f8c"
+      },
+      "state": "preparing",
+      "target_digest": "12c002aabfc3dc879c89effa54d090fecda5b889075960a2d8dbe8cb27b3e631"
+    }
+  }
 }
